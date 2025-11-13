@@ -1,0 +1,22 @@
+[2025-07-14 14:01:06.705480] [tm_devices] [   DEBUG] timezone==America/Los_Angeles
+[2025-07-14 14:01:06.705999] [tm_devices] [   DEBUG] tm_devices==3.2.0
+[2025-07-14 14:01:06.706052] [tm_devices] [    INFO] Opening DeviceManager
+[2025-07-14 14:01:06.706159] [tm_devices] [    INFO] Creating Connection to SCOPE 1
+[2025-07-14 14:01:06.913881] [tm_devices] [   DEBUG] SCOPE VISA timeout set to: 5000.000ms
+[2025-07-14 14:01:06.913981] [tm_devices] [   DEBUG] (SCOPE) Write >>  'HEADER OFF'
+[2025-07-14 14:01:06.926263] [tm_devices] [    INFO] Closing Connections to Devices
+[2025-07-14 14:01:06.926390] [tm_devices] [    INFO] Closing Connection to SCOPE 1
+[2025-07-14 14:01:06.967816] [tm_devices] [    INFO] DeviceManager Closed
+[2025-07-14 14:01:06.968113] [tm_devices] [    INFO] (SCOPE 1) Query >>  'IDN?'
+[2025-07-14 14:01:06.968456] [tm_devices] [CRITICAL] 'NoneType' object has no attribute 'query'
+
+An uncaught exception occurred. If the exception was explicitly raised by the tm_devices package, look for the most recent previous ERROR log entry above to see the specific timestamp of the exception. Otherwise, use the traceback to debug the issue.
+
+Traceback (most recent call last):
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/generate_fir_filter.py", line 62, in <module>
+    print(oscilloscope.query("IDN?"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/tm_devices/driver_mixins/device_control/pi_control.py", line 347, in query
+    response = self._visa_resource.query(query).strip()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'query'

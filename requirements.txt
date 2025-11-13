@@ -1,0 +1,7 @@
+
+numpy
+scipy
+matplotlib
+pyvisa-py
+pyvisa
+tm_devices

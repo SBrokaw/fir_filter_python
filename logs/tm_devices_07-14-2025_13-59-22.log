@@ -1,0 +1,50 @@
+[2025-07-14 13:59:22.419647] [tm_devices] [   DEBUG] timezone==America/Los_Angeles
+[2025-07-14 13:59:22.420284] [tm_devices] [   DEBUG] tm_devices==3.2.0
+[2025-07-14 13:59:22.420351] [tm_devices] [    INFO] Opening DeviceManager
+[2025-07-14 13:59:22.420489] [tm_devices] [    INFO] Creating Connection to SCOPE 1
+[2025-07-14 13:59:24.729550] [tm_devices] [   ERROR] Unable to establish a VISA connection to the SCOPE using the resource expression 'TCPIP0::10.233.5.235::inst0::INSTR' and the default VISA library
+[2025-07-14 13:59:24.730007] [tm_devices] [   ERROR] 1st exception: pyvisa.errors.VisaIOError: VI_ERROR_RSRC_NFOUND (-1073807343): Insufficient location information or the requested device or resource is not present in the system.
+[2025-07-14 13:59:24.730155] [tm_devices] [    INFO] DeviceManager Closed
+[2025-07-14 13:59:24.730432] [tm_devices] [CRITICAL] Unable to establish a VISA connection to the SCOPE using the resource expression 'TCPIP0::10.233.5.235::inst0::INSTR' and the default VISA library
+
+An uncaught exception occurred. If the exception was explicitly raised by the tm_devices package, look for the most recent previous ERROR log entry above to see the specific timestamp of the exception. Otherwise, use the traceback to debug the issue.
+
+Traceback (most recent call last):
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/tm_devices/helpers/functions.py", line 334, in create_visa_connection
+    ).open_resource(resource_expression)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/pyvisa/highlevel.py", line 3293, in open_resource
+    res.open(access_mode, open_timeout)
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/pyvisa/resources/resource.py", line 282, in open
+    self.session, status = self._resource_manager.open_bare_resource(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/pyvisa/highlevel.py", line 3218, in open_bare_resource
+    return self.visalib.open(self.session, resource_name, access_mode, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/pyvisa/ctwrapper/functions.py", line 1853, in open
+    ret = library.viOpen(
+          ^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/pyvisa/ctwrapper/highlevel.py", line 227, in _return_handler
+    return self.handle_return_value(session, ret_value)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/pyvisa/highlevel.py", line 252, in handle_return_value
+    raise errors.VisaIOError(rv)
+pyvisa.errors.VisaIOError: VI_ERROR_RSRC_NFOUND (-1073807343): Insufficient location information or the requested device or resource is not present in the system.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/generate_fir_filter.py", line 61, in <module>
+    oscilloscope : MSO5B = dm.add_scope(args.scope_ip)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/tm_devices/device_manager.py", line 575, in add_scope
+    self._add_device(
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/tm_devices/device_manager.py", line 1202, in _add_device
+    return self.__create_device(new_device_name, new_device_config, 4)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/tm_devices/device_manager.py", line 1322, in __create_device
+    visa_resource = create_visa_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/seamusbrokaw/Library/CloudStorage/OneDrive-SharedLibraries-Ralliant/TEK-TPU-HYDRA - General/Marketing/Shunts/Low Pass Filter Script/fir_filter_python/.venv/lib/python3.12/site-packages/tm_devices/helpers/functions.py", line 366, in create_visa_connection
+    raise ConnectionError(error_message) from error_1
+ConnectionError: Unable to establish a VISA connection to the SCOPE using the resource expression 'TCPIP0::10.233.5.235::inst0::INSTR' and the default VISA library
