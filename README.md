@@ -21,6 +21,8 @@ cd fir_filter_python
 
 2. Install the required dependencies:
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -86,6 +88,20 @@ python viz_fir_filter.py filters/filter_5000.0Hz_625MS-3.125GS.flt
 The visualization displays:
 - **Impulse Response**: Shows the filter coefficients as a stem plot
 - **Frequency Response**: Shows the magnitude response in dB vs frequency
+
+In headless environments (for example WSL2 without an active display, or when using a non-interactive Matplotlib backend), plots are saved automatically as PNG files instead of being shown in a window.
+
+Saved image names follow this pattern:
+
+```
+<input_flt_filename_without_extension>_<sample_rate>Sps.png
+```
+
+Example:
+
+```
+R_TFT_50mohm_filt_100001_0,272nH_0ns_1,5625GS_1562500000Sps.png
+```
 
 ## Project Structure
 
